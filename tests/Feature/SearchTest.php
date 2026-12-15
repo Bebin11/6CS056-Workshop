@@ -31,3 +31,14 @@ it('filters and clamps student pages', function () {
     $this->getJson('/students/data?search=nobody')->assertJsonCount(0, 'students')->assertJsonPath('current_page', 1);
     $this->get('/students?page=2')->assertSee('Learner 11');
 });
+
+it('protects the delete partial and returns JSON after confirmation', function () {
+    $owner = User::factory()->create();
+    $course = $owner->courses()->create(['name' => 'A & B', 'duration' => 2, 'difficulty' => 'Easy', 'fee' => 0]);
+    $url = '/courses/'.$course->id;
+    $this->actingAs(User::factory()->create())->get($url.'/delete')->assertForbidden();
+    $this->deleteJson($url)->assertForbidden();
+    $this->actingAs($owner)->get($url.'/delete')->assertOk()->assertSee('A & B')->assertSee('Confirm delete');
+    $this->deleteJson($url)->assertOk()->assertJsonStructure(['message']);
+    $this->assertDatabaseMissing('courses', ['id' => $course->id]);
+});

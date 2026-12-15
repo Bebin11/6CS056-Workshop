@@ -56,9 +56,17 @@ class StudentController extends Controller
         return redirect('/students/'.$student->id)->with('notice', 'Student saved.');
     }
 
-    public function destroy(Student $student)
+    public function delete(Student $student)
+    {
+        return view('partials.delete-confirmation', ['item' => $student, 'list' => 'students']);
+    }
+
+    public function destroy(Request $request, Student $student)
     {
         $student->delete();
+        if ($request->expectsJson()) {
+            return response()->json(['message' => 'Student deleted successfully.']);
+        }
 
         return redirect('/students')->with('notice', 'Student deleted.');
     }

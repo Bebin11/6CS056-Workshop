@@ -6,15 +6,30 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class AccountController extends Controller
+class AuthController extends Controller
 {
+    public function showRegister()
+    {
+        return view('auth.register');
+    }
+
+    public function showLogin()
+    {
+        return view('auth.login');
+    }
+
+    public function dashboard()
+    {
+        return view('auth.dashboard');
+    }
+
     public function register(Request $request)
     {
         $details = $request->validate(['email' => 'required|email|max:255|unique:users', 'name' => 'required|string|max:255', 'password' => 'required|string|min:8|confirmed']);
         Auth::login(User::create($details));
         $request->session()->regenerate();
 
-        return redirect('/courses');
+        return redirect('/dashboard');
     }
 
     public function login(Request $request)
@@ -25,7 +40,7 @@ class AccountController extends Controller
         }
         $request->session()->regenerate();
 
-        return redirect()->intended('/courses');
+        return redirect()->intended('/dashboard');
     }
 
     public function logout(Request $request)

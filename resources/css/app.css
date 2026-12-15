@@ -1,9 +1,40 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+@source "../views/**/*.blade.php";
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@layer base {
+    a { @apply underline; }
+    h2 { @apply text-xl font-bold; }
+    button:focus-visible, a:focus-visible { @apply outline-2 outline-offset-4 outline-blue-600; }
+    input, select, textarea { background: white; }
+}
+@layer components {
+    * { box-sizing:border-box }
+    body { margin:0; background:#f5f6f1; color:#142f39; font:1rem/1.55 system-ui,sans-serif }
+    header { background:#123a42; color:white }
+    nav, main { max-width:62rem; margin:auto; padding:1.5rem }
+    nav, .row { display:flex; flex-wrap:wrap; align-items:center; gap:1rem }
+    nav strong,.row>:first-child { margin-right:auto }
+    nav a { color:inherit }
+    a { color:#006757; text-underline-offset:4px }
+    h1 { font:normal clamp(2rem,6vw,3rem) Georgia,serif; overflow-wrap:anywhere }
+    article,section { background:white; padding:1.2rem; border:1px solid #d6dfdb; border-radius:12px; margin-bottom:.8rem; overflow-wrap:anywhere }
+    section { max-width:40rem; margin:2rem auto }
+    label,dt { display:block; font-weight:600; margin:.8rem 0 .25rem }
+    dd { margin:0; white-space:pre-line }
+    input:not([type=checkbox]),select,textarea { font:inherit; width:100%; padding:.55rem; border:1px solid #769798; border-radius:6px }
+    button,.action { cursor:pointer; border:0; font:inherit; background:#006757; color:white; padding:.55rem 1rem; border-radius:6px; text-decoration:none }
+    button:disabled { opacity:.5; cursor:default }
+    section .row { margin-top:1.5rem }
+    .danger,[role=alert] { color:#922d21; background:#ffeae1 }
+    [role=status] { color:#006757 }
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    .table-wrap { overflow-x:auto; margin:1rem 0; background:white; border:1px solid #d6dfdb; border-radius:8px }
+    table { width:100%; border-collapse:collapse; text-align:left }
+    th,td { padding:.9rem; border-bottom:1px solid #e3eae9; overflow-wrap:anywhere }
+    thead { background:#e4eeec }
+    .actions { display:flex; align-items:center; gap:1rem }
+    tbody tr:last-child > * { border-bottom:0 }
+    #confirmation .row { margin-top: 1rem }
+    #pages { justify-content: space-between }
+    #pages > :first-child { margin-right: 0 }
 }

@@ -53,9 +53,17 @@ class CourseController extends Controller
         return redirect('/courses/'.$course->id)->with('notice', 'Course saved.');
     }
 
-    public function destroy(Course $course)
+    public function delete(Course $course)
+    {
+        return view('partials.delete-confirmation', ['item' => $course, 'list' => 'courses']);
+    }
+
+    public function destroy(Request $request, Course $course)
     {
         $course->delete();
+        if ($request->expectsJson()) {
+            return response()->json(['message' => 'Course deleted successfully.']);
+        }
 
         return redirect('/courses')->with('notice', 'Course deleted.');
     }
