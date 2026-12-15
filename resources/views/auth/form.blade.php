@@ -1,7 +1,6 @@
-<x-shell>
 <section>
 <h1>{{ $register ? 'Create account' : 'Sign in' }}</h1>
-<form method="post">
+<form method="post" action="{{ route($register ? 'register.submit' : 'login.submit') }}">
 @csrf
 @if($register)
 <label>Name<input required name="name" value="{{ old('name') }}"></label>
@@ -14,4 +13,3 @@
 <div class="row"><button>{{ $register ? 'Register' : 'Sign in' }}</button></div>
 </form>
 </section>
-</x-shell>

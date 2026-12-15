@@ -1,4 +1,6 @@
-<x-shell>
+@extends('layouts.app')
+
+@section('content')
 <section>
 <a href="/{{ $list }}">All {{ $list }}</a>
 @if($editing)
@@ -44,4 +46,4 @@
 </div>
 @endif
 </section>
-</x-shell>
+@endsection

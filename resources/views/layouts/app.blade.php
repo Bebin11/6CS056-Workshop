@@ -11,6 +11,7 @@
 <strong>6CS056 / Register</strong>
 <a href="/students">Students</a><a href="/courses">Courses</a>
 @auth
+<a href="/dashboard">Dashboard</a>
 <form method="post" action="/logout">@csrf<button>Sign out</button></form>
 @else
 <a href="/login">Sign in</a><a href="/register">Register</a>
@@ -23,7 +24,8 @@
 @foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach
 </ul>
 @endif
-{{ $slot }}
+@yield('content')
 </main>
+@stack('scripts')
 </body>
 </html>

@@ -29,3 +29,5 @@ Resource controllers handle the seven web actions for each register. Route model
 ## Workshop 4
 
 This branch continues Workshop 2. Register an account to use the shared student directory. Courses are private to their creator. Administrators can manage all courses. Only trusted database operators should assign the admin role.
+
+Sign in to open /dashboard. Administrators can also open /admin. For the API, POST to /api/register or /api/login and send the returned token as a Bearer token for GET /api/user, GET /api/admin/reports (admins only), and POST /api/logout. Registration requires name, email, password and password_confirmation.
