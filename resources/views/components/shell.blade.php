@@ -10,6 +10,11 @@
 <header><nav>
 <strong>6CS056 / Register</strong>
 <a href="/students">Students</a><a href="/courses">Courses</a>
+@auth
+<form method="post" action="/logout">@csrf<button>Sign out</button></form>
+@else
+<a href="/login">Sign in</a><a href="/register">Register</a>
+@endauth
 </nav></header>
 <main>
 @if(session('notice')) <p role="status">{{ session('notice') }}</p> @endif

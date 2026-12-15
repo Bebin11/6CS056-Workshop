@@ -6,6 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model
 {
+    public function owner()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function scopeVisibleTo($query, User $viewer)
+    {
+        return $viewer->role === 'admin' ? $query : $query->whereBelongsTo($viewer, 'owner');
+    }
+
     public const FIELDS = ['name' => 'text', 'description' => 'textarea', 'duration' => 'number', 'fee' => 'number', 'difficulty' => 'select', 'is_active' => 'checkbox'];
 
     protected $fillable = ['name', 'description', 'duration', 'fee', 'difficulty', 'is_active'];

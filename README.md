@@ -25,3 +25,7 @@ Create, inspect, update and remove student and course records using route closur
 ## Workshop 2
 
 Resource controllers handle the seven web actions for each register. Route model binding resolves records and returns 404 for missing IDs.
+
+## Workshop 4
+
+This branch continues Workshop 2. Register an account to use the shared student directory. Courses are private to their creator. Administrators can manage all courses. Only trusted database operators should assign the admin role.

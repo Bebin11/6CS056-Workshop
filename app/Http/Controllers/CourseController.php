@@ -9,7 +9,7 @@ class CourseController extends Controller
 {
     public function index()
     {
-        return view('index', ['list' => 'courses', 'records' => Course::orderBy('id')->get()]);
+        return view('index', ['list' => 'courses', 'records' => Course::visibleTo(auth()->user())->orderBy('id')->get()]);
     }
 
     public function create()
@@ -23,7 +23,7 @@ class CourseController extends Controller
     {
         $course = new Course;
         $course->fill($request->validate($course->rules()));
-        $course->save();
+        $request->user()->courses()->save($course);
 
         return redirect('/courses/'.$course->id)->with('notice', 'Course saved.');
     }

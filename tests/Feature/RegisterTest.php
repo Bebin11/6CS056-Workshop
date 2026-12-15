@@ -1,8 +1,12 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
+beforeEach(function () {
+    $this->actingAs(User::factory()->create());
+});
 
 it('supports a complete record lifecycle', function ($list, $fields) {
     $url = '/'.$list;
