@@ -21,3 +21,5 @@ Open /students or /courses. Use a separate development database for each branch.
 ## Workshop 1
 
 Create, inspect, update and remove student and course records using route closures. Course durations are measured in weeks. Student email addresses must be unique.
+
+Open /student-form to submit a name, age and email for display without saving a record.

@@ -38,6 +38,7 @@ Route::delete('/students/{student}', function (Student $student) {
 
     return redirect('/students')->with('notice', 'Student deleted.');
 })->name('students.destroy');
+use App\Http\Controllers\StudentController;
 use App\Models\Course;
 
 Route::get('/courses', function () {
@@ -72,3 +73,6 @@ Route::delete('/courses/{course}', function (Course $course) {
 
     return redirect('/courses')->with('notice', 'Course deleted.');
 })->name('courses.destroy');
+
+Route::get('/student-form', [StudentController::class, 'showForm'])->name('student.form');
+Route::post('/student-form', [StudentController::class, 'submitForm'])->name('student.submit');

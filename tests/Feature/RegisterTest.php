@@ -26,3 +26,9 @@ it('rejects duplicate email addresses', function () {
     $this->post('/students', $data)->assertSessionHasNoErrors();
     $this->post('/students', $data)->assertSessionHasErrors('email');
 });
+
+it('displays the student form without persisting it', function () {
+    $this->get('/student-form')->assertOk();
+    $this->post('/student-form', ['name' => 'Asha', 'age' => 21, 'email' => 'asha@example.org'])->assertSee('Age: 21');
+    $this->assertDatabaseCount('students', 0);
+});
