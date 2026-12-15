@@ -25,3 +25,7 @@ Create, inspect, update and remove student and course records using route closur
 ## Workshop 2
 
 Resource controllers handle the seven web actions for each register. Route model binding resolves records and returns 404 for missing IDs.
+
+## Workshop 3
+
+Use /api/students and /api/courses for JSON. GET lists records, POST creates one, and GET, PUT or DELETE with an ID operate on one record. Supply all required fields on update. The API is public for local exercises only. Do not use personal data.
