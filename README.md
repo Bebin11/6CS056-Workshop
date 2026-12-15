@@ -21,3 +21,7 @@ Open /students or /courses. Use a separate development database for each branch.
 ## Workshop 1
 
 Create, inspect, update and remove student and course records using route closures. Course durations are measured in weeks. Student email addresses must be unique.
+
+## Workshop 2
+
+Resource controllers handle the seven web actions for each register. Route model binding resolves records and returns 404 for missing IDs.
