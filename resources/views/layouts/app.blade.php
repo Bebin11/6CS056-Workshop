@@ -18,7 +18,8 @@
 @foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach
 </ul>
 @endif
-{{ $slot }}
+@yield('content')
 </main>
+@stack('scripts')
 </body>
 </html>

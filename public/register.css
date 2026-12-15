@@ -17,3 +17,10 @@ button:disabled { opacity:.5; cursor:default }
 section .row { margin-top:1.5rem }
 .danger,[role=alert] { color:#922d21; background:#ffeae1 }
 [role=status] { color:#006757 }
+
+.table-wrap { overflow-x:auto; margin:1rem 0; background:white; border:1px solid #d6dfdb; border-radius:8px }
+table { width:100%; border-collapse:collapse; text-align:left }
+th,td { padding:.9rem; border-bottom:1px solid #e3eae9; overflow-wrap:anywhere }
+thead { background:#e4eeec }
+.actions { display:flex; align-items:center; gap:1rem }
+tbody tr:last-child > * { border-bottom:0 }

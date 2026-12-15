@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\StudentResource;
 use App\Models\Student;
 use Illuminate\Http\Request;
 
@@ -11,12 +10,7 @@ class StudentController extends Controller
 {
     public function index()
     {
-        return StudentResource::collection(Student::orderBy('id')->get());
-    }
-
-    public function show(Student $student)
-    {
-        return new StudentResource($student);
+        return response()->json(Student::all(), 200);
     }
 
     public function store(Request $request)
@@ -24,20 +18,25 @@ class StudentController extends Controller
         $student = new Student;
         $student->fill($request->validate($student->rules()))->save();
 
-        return (new StudentResource($student->refresh()))->response()->setStatusCode(201);
+        return response()->json($student->refresh(), 201);
+    }
+
+    public function show(Student $student)
+    {
+        return response()->json($student, 200);
     }
 
     public function update(Request $request, Student $student)
     {
-        $student->update($request->validate($student->rules()));
+        $student->update($request->validate($student->rules(partial: true)));
 
-        return new StudentResource($student->refresh());
+        return response()->json($student->refresh(), 200);
     }
 
     public function destroy(Student $student)
     {
         $student->delete();
 
-        return response()->noContent();
+        return response()->json(['message' => 'Student deleted successfully'], 200);
     }
 }

@@ -10,13 +10,15 @@ class Course extends Model
 
     protected $fillable = ['name', 'description', 'duration', 'fee', 'difficulty', 'is_active'];
 
-    public function rules(): array
+    public function rules(bool $partial = false): array
     {
-        return ['name' => 'required|string|max:255',
+        $prefix = $partial ? 'sometimes|' : '';
+
+        return ['name' => $prefix.'required|string|max:255',
             'description' => 'nullable|string',
-            'duration' => 'required|integer|min:1|max:2147483647',
-            'fee' => 'required|numeric|min:0|max:9999999999.99|decimal:0,2',
-            'difficulty' => 'required|in:Easy,Medium,Hard',
+            'duration' => $prefix.'required|integer|min:1|max:2147483647',
+            'fee' => $prefix.'required|numeric|min:0|max:9999999999.99|decimal:0,2',
+            'difficulty' => $prefix.'required|in:Easy,Medium,Hard',
             'is_active' => 'sometimes|boolean'];
     }
 

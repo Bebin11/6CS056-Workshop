@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\CourseResource;
 use App\Models\Course;
 use Illuminate\Http\Request;
 
@@ -11,12 +10,7 @@ class CourseController extends Controller
 {
     public function index()
     {
-        return CourseResource::collection(Course::orderBy('id')->get());
-    }
-
-    public function show(Course $course)
-    {
-        return new CourseResource($course);
+        return response()->json(Course::all(), 200);
     }
 
     public function store(Request $request)
@@ -24,20 +18,25 @@ class CourseController extends Controller
         $course = new Course;
         $course->fill($request->validate($course->rules()))->save();
 
-        return (new CourseResource($course->refresh()))->response()->setStatusCode(201);
+        return response()->json($course->refresh(), 201);
+    }
+
+    public function show(Course $course)
+    {
+        return response()->json($course, 200);
     }
 
     public function update(Request $request, Course $course)
     {
-        $course->update($request->validate($course->rules()));
+        $course->update($request->validate($course->rules(partial: true)));
 
-        return new CourseResource($course->refresh());
+        return response()->json($course->refresh(), 200);
     }
 
     public function destroy(Course $course)
     {
         $course->delete();
 
-        return response()->noContent();
+        return response()->json(['message' => 'Course deleted successfully'], 200);
     }
 }

@@ -28,4 +28,4 @@ Resource controllers handle the seven web actions for each register. Route model
 
 ## Workshop 3
 
-Use /api/students and /api/courses for JSON. GET lists records, POST creates one, and GET, PUT or DELETE with an ID operate on one record. Supply all required fields on update. The API is public for local exercises only. Do not use personal data.
+Use /api/students and /api/courses for JSON. GET lists records, POST creates one, and GET, PUT or DELETE with an ID operate on one record. PUT and PATCH accept partial updates. Responses use plain JSON, including a confirmation message after deletion. The API is public for local exercises only. Do not use personal data.
