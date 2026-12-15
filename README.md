@@ -33,3 +33,5 @@ This branch continues Workshop 2. Register an account to use the shared student 
 ## Workshop 5
 
 The authenticated endpoints /courses/search and /students/data accept a search parameter. Students can be filtered by name, email or phone and use ten results per page.
+
+The browser uses Fetch to refresh results as you type. Without JavaScript, ordinary links still navigate between student pages.
