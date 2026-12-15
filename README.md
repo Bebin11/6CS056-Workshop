@@ -29,3 +29,7 @@ Resource controllers handle the seven web actions for each register. Route model
 ## Workshop 4
 
 This branch continues Workshop 2. Register an account to use the shared student directory. Courses are private to their creator. Administrators can manage all courses. Only trusted database operators should assign the admin role.
+
+## Workshop 5
+
+The authenticated endpoints /courses/search and /students/data accept a search parameter. Students can be filtered by name, email or phone and use ten results per page.

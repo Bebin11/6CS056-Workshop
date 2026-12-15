@@ -7,6 +7,13 @@ use Illuminate\Http\Request;
 
 class CourseController extends Controller
 {
+    public function search(Request $request)
+    {
+        $term = $request->string('search')->trim()->toString();
+
+        return response()->json(Course::visibleTo($request->user())->whereLike('name', '%'.$term.'%')->orderBy('id')->get());
+    }
+
     public function index()
     {
         return view('index', ['list' => 'courses', 'records' => Course::visibleTo(auth()->user())->orderBy('id')->get()]);
